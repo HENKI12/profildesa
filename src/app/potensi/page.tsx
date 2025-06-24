@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { Menu, X,  Instagram, MessageCircle,  MapPin,  Mail } from 'lucide-react';
+import { Menu, X, Instagram, MessageCircle, MapPin, Mail } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const Potensi = () => {
@@ -69,11 +69,11 @@ const Potensi = () => {
 
       {/* Header */}
       <header className="fixed top-0 z-50 w-full bg-teal-700/90 backdrop-blur-lg shadow-lg">
-        <div className="container mx-auto px-6 py-4 flex justify-between items-center">
-          <h1 className="text-3xl md:text-4xl font-extrabold text-coral-300 tracking-wide">
+        <div className="container mx-auto px-4 sm:px-6 py-4 flex justify-between items-center">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-coral-300 tracking-wide">
             Desa Sungai Belidak
           </h1>
-          <nav className="hidden md:flex space-x-10 text-white font-semibold">
+          <nav className="hidden md:flex space-x-8 text-white font-semibold">
             {navItems.map((item) => (
               <Link
                 key={item.label}
@@ -108,9 +108,9 @@ const Potensi = () => {
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', stiffness: 100, damping: 20 }}
-              className="md:hidden bg-teal-700/95 backdrop-blur-lg shadow-lg"
+              className="md:hidden bg-teal-700/95 backdrop-blur-lg shadow-lg px-6 py-6"
             >
-              <div className="container mx-auto px-6 py-6 flex flex-col space-y-4 text-white font-semibold">
+              <div className="flex flex-col space-y-4 text-white font-semibold">
                 {navItems.map((item) => (
                   <Link
                     key={item.label}
@@ -136,18 +136,18 @@ const Potensi = () => {
         </AnimatePresence>
       </header>
 
-      {/* Title Section */}
+      {/* Title */}
       <motion.h1
         initial={{ opacity: 0, y: 50 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, ease: 'easeOut' }}
-        className="text-4xl md:text-6xl font-black text-teal-900 mb-12 text-center pt-24 md:pt-32"
+        className="text-3xl sm:text-4xl md:text-6xl font-black text-teal-900 mb-12 text-center pt-28 sm:pt-32 px-4"
       >
         Potensi Desa Sungai Belidak
       </motion.h1>
 
-      {/* Potensi Content */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto px-6 pb-16">
+      {/* Potensi Cards */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-6xl mx-auto px-4 sm:px-6 pb-20">
         {potensiList.map((item, idx) => (
           <motion.div
             key={idx}
@@ -161,15 +161,15 @@ const Potensi = () => {
               alt={item.title}
               width={600}
               height={400}
-              className="rounded-lg mb-4 object-cover w-full h-[250px] group-hover:scale-105 transition-transform duration-500"
+              className="rounded-lg mb-4 object-cover w-full h-[200px] sm:h-[250px] group-hover:scale-105 transition-transform duration-500"
             />
-            <h2 className="text-2xl font-semibold text-teal-700 mb-2">{item.title}</h2>
-            <p className="text-gray-700">{item.desc}</p>
+            <h2 className="text-xl sm:text-2xl font-semibold text-teal-700 mb-2">{item.title}</h2>
+            <p className="text-gray-700 text-sm sm:text-base">{item.desc}</p>
           </motion.div>
         ))}
       </div>
 
-      {/* Wave Divider */}
+      {/* Wave */}
       <div className="w-full h-24 bg-teal-800/10">
         <svg className="w-full h-full" viewBox="0 0 1440 100" preserveAspectRatio="none">
           <path
@@ -181,17 +181,17 @@ const Potensi = () => {
 
       {/* Footer */}
       <footer className="bg-teal-900 text-white py-12">
-        <div className="container mx-auto px-6">
+        <div className="container mx-auto px-4 sm:px-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
             className="flex flex-col items-center space-y-8"
           >
-            <h1 className="text-2xl md:text-3xl font-bold text-coral-400 tracking-tight">
+            <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-coral-400 tracking-tight">
               Desa Sungai Belidak
             </h1>
-            <div className="flex flex-wrap justify-center gap-8 text-base font-medium">
+            <div className="flex flex-wrap justify-center gap-6 text-sm sm:text-base font-medium">
               {navItems.map((item) => (
                 <Link
                   key={item.label}
@@ -219,7 +219,7 @@ const Potensi = () => {
                 whileHover={{ scale: 1.3, rotate: 5 }}
                 whileTap={{ scale: 0.9 }}
               >
-                <Instagram className="w-7 h-7" />
+                <Instagram className="w-6 h-6 sm:w-7 sm:h-7" />
               </motion.a>
               <motion.a
                 href="https://wa.me/6281234567890"
@@ -228,29 +228,29 @@ const Potensi = () => {
                 whileHover={{ scale: 1.3, rotate: 5 }}
                 whileTap={{ scale: 0.9 }}
               >
-                <MessageCircle className="w-7 h-7" />
+                <MessageCircle className="w-6 h-6 sm:w-7 sm:h-7" />
               </motion.a>
               <motion.a
-                              href="mailto:info@desasungaibelidak.com"
-                              className="text-teal-300 hover:text-coral-400 transition-all duration-300"
-                              aria-label="Email"
-                              whileHover={{ scale: 1.3, rotate: 5 }}
-                              whileTap={{ scale: 0.9 }}
-                            >
-                              <Mail className="w-7 h-7" />
-                            </motion.a>
-                            <motion.a
-                              href="https://maps.google.com/?q=Desa+Sungai+Belidak"
-                              className="text-teal-300 hover:text-coral-400 transition-all duration-300"
-                              aria-label="Google Maps"
-                              whileHover={{ scale: 1.3, rotate: 5 }}
-                              whileTap={{ scale: 0.9 }}
-                            >
-                              <MapPin className="w-7 h-7" />
-                            </motion.a>
+                href="mailto:info@desasungaibelidak.com"
+                className="text-teal-300 hover:text-coral-400 transition-all duration-300"
+                aria-label="Email"
+                whileHover={{ scale: 1.3, rotate: 5 }}
+                whileTap={{ scale: 0.9 }}
+              >
+                <Mail className="w-6 h-6 sm:w-7 sm:h-7" />
+              </motion.a>
+              <motion.a
+                href="https://maps.google.com/?q=Desa+Sungai+Belidak"
+                className="text-teal-300 hover:text-coral-400 transition-all duration-300"
+                aria-label="Google Maps"
+                whileHover={{ scale: 1.3, rotate: 5 }}
+                whileTap={{ scale: 0.9 }}
+              >
+                <MapPin className="w-6 h-6 sm:w-7 sm:h-7" />
+              </motion.a>
             </div>
-            <p className="text-sm text-teal-400/70 text-center max-w-2xl">
-              © 2025 <span className="font-semibold text-white">Desa Sungai Belidak</span>. Dibuat Oleh KKU Kelompok 80 Universitas Muhammadiyah Pontianak.
+            <p className="text-xs sm:text-sm text-teal-400/70 text-center max-w-2xl">
+              © 2025 <span className="font-semibold text-white">Desa Sungai Belidak</span>. Dibuat oleh KKU Kelompok 80 Universitas Muhammadiyah Pontianak.
             </p>
           </motion.div>
         </div>

@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Menu, X,  Instagram, MessageCircle,  MapPin,  Mail } from 'lucide-react';
+import { Menu, X, Instagram, MessageCircle, MapPin, Mail } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { usePathname } from 'next/navigation';
 
@@ -47,8 +47,8 @@ const Tentang = () => {
       `}</style>
       {/* Header */}
       <header className="fixed top-0 z-50 w-full bg-teal-700/90 backdrop-blur-lg shadow-lg">
-        <div className="container mx-auto px-6 py-4 flex justify-between items-center">
-          <h1 className="text-3xl md:text-4xl font-extrabold text-coral-300 tracking-wide">
+        <div className="container mx-auto px-4 sm:px-6 py-4 flex justify-between items-center">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold !text-coral-300 tracking-wide">
             Desa Sungai Belidak
           </h1>
           <nav className="hidden md:flex space-x-10 text-white font-semibold">
@@ -88,7 +88,7 @@ const Tentang = () => {
               transition={{ type: 'spring', stiffness: 100, damping: 20 }}
               className="md:hidden bg-teal-700/95 backdrop-blur-lg shadow-lg"
             >
-              <div className="container mx-auto px-6 py-6 flex flex-col space-y-4 text-white font-semibold">
+              <div className="container mx-auto px-4 sm:px-6 py-6 flex flex-col space-y-4 text-white font-semibold">
                 {navItems.map((item) => (
                   <Link
                     key={item.label}
@@ -119,9 +119,9 @@ const Tentang = () => {
         initial={{ opacity: 0, y: 50 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, ease: 'easeOut' }}
-        className="max-w-5xl mx-auto bg-white/80 rounded-2xl shadow-xl p-8 backdrop-blur-lg border border-teal-200/50 mt-24 md:mt-32"
+        className="max-w-5xl mx-auto bg-white/80 rounded-2xl shadow-xl p-4 sm:p-8 backdrop-blur-lg border border-teal-200/50 mt-20 sm:mt-24 md:mt-32"
       >
-        <h2 className="text-4xl md:text-6xl font-black text-teal-900 mb-6 text-center">
+        <h2 className="text-3xl sm:text-4xl md:text-6xl font-black !text-teal-900 mb-6 text-center">
           Tentang Desa Sungai Belidak
         </h2>
         <div className="flex flex-col md:flex-row items-center md:gap-10 gap-6">
@@ -143,7 +143,7 @@ const Tentang = () => {
             initial={{ opacity: 0, x: 50 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, delay: 0.4 }}
-            className="w-full md:w-1/2 text-lg text-gray-700 leading-relaxed text-justify"
+            className="w-full md:w-1/2 text-base sm:text-lg !text-gray-700 leading-relaxed text-justify"
           >
             <p className="mb-4">
               <strong>Desa Sungai Belidak</strong> adalah permata tersembunyi di tengah pedesaan hijau nan subur.
@@ -164,9 +164,9 @@ const Tentang = () => {
         initial={{ opacity: 0, y: 50 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, delay: 0.2 }}
-        className="max-w-5xl mx-auto mt-16"
+        className="max-w-5xl mx-auto mt-12 sm:mt-16"
       >
-        <h3 className="text-3xl md:text-4xl font-bold text-teal-900 text-center mb-6">
+        <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold !text-teal-900 text-center mb-6">
           Galeri Desa
         </h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 justify-items-center">
@@ -195,20 +195,19 @@ const Tentang = () => {
         initial={{ opacity: 0, y: 50 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, delay: 0.4 }}
-        className="max-w-4xl mx-auto mt-16"
+        className="max-w-4xl mx-auto mt-12 sm:mt-16"
       >
-        <h3 className="text-3xl md:text-4xl font-bold text-teal-900 text-center mb-6">
+        <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold !text-teal-900 text-center mb-6">
           Video Profil Desa
         </h3>
-       <div className="relative w-full pb-[56.25%] rounded-xl overflow-hidden shadow-lg">
-  <iframe
-    src="https://www.youtube.com/embed/u_N9g1cbyjQ"
-    title="Profil Desa Sungai Belidak"
-    allowFullScreen
-    className="absolute top-0 left-0 w-full h-full"
-  ></iframe>
-</div>
-
+        <div className="relative w-full pb-[56.25%] rounded-xl overflow-hidden shadow-lg">
+          <iframe
+            src="https://www.youtube.com/embed/u_N9g1cbyjQ"
+            title="Profil Desa Sungai Belidak"
+            allowFullScreen
+            className="absolute top-0 left-0 w-full h-full"
+          ></iframe>
+        </div>
       </motion.section>
 
       {/* Testimonial Section */}
@@ -216,12 +215,12 @@ const Tentang = () => {
         initial={{ opacity: 0, y: 50 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, delay: 0.6 }}
-        className="max-w-5xl mx-auto mt-16 mb-16"
+        className="max-w-5xl mx-auto mt-12 sm:mt-16 mb-12 sm:mb-16"
       >
-        <h3 className="text-3xl md:text-4xl font-bold text-teal-900 text-center mb-8">
+        <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold !text-teal-900 text-center mb-8">
           Testimoni Warga
         </h3>
-        <div className="grid md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {[
             { nama: 'Pak Rudi', pesan: 'Saya bangga tinggal di Desa Sungai Belidak. Lingkungannya damai dan asri!' },
             { nama: 'Bu Sari', pesan: 'Gotong royong warga sangat kuat. Semua terasa seperti keluarga besar.' },
@@ -232,7 +231,7 @@ const Tentang = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: idx * 0.2 }}
-              className="bg-white/80 p-6 rounded-lg shadow-md hover:shadow-xl transition-all duration-300 backdrop-blur-lg border border-teal-200/50"
+              className="bg-white/80 p-4 sm:p-6 rounded-lg shadow-md hover:shadow-xl transition-all duration-300 backdrop-blur-lg border border-teal-200/50"
             >
               <p className="italic text-gray-700 mb-4">“{testi.pesan}”</p>
               <p className="text-teal-800 font-semibold text-right">- {testi.nama}</p>
@@ -253,7 +252,7 @@ const Tentang = () => {
 
       {/* Footer */}
       <footer className="bg-teal-900 text-white py-12">
-        <div className="container mx-auto px-6">
+        <div className="container mx-auto px-4 sm:px-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}

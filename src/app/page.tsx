@@ -59,7 +59,7 @@ const Beranda = () => {
       {/* Header */}
       <header className="fixed top-0 z-50 w-full bg-teal-700/90 backdrop-blur-lg shadow-lg">
         <div className="container mx-auto px-6 py-4 flex justify-between items-center">
-          <h1 className="text-3xl md:text-4xl font-extrabold text-coral-300 tracking-tight">
+          <h1 className="text-3xl md:text-4xl font-extrabold !text-coral-300 tracking-tight">
             Desa Sungai Belidak
           </h1>
           <nav className="hidden md:flex space-x-10 text-white font-semibold">
@@ -68,7 +68,7 @@ const Beranda = () => {
                 key={item.label}
                 href={item.href}
                 className={`relative group capitalize transition-colors duration-300 ${
-                  pathname === item.href ? 'text-coral-300' : 'hover:text-coral-300' }
+                  pathname === item.href ? 'text-coral-300' : 'hover:text-coral-300'
                 }`}
               >
                 <span>{item.label}</span>
@@ -145,7 +145,7 @@ const Beranda = () => {
             initial={{ y: 50, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-4xl md:text-6xl font-extrabold text-white mb-4 drop-shadow-lg leading-snug"
+            className="text-4xl md:text-6xl font-extrabold !text-white mb-4 drop-shadow-lg leading-snug"
           >
             Selamat Datang di Desa Sungai Belidak
           </motion.h1>
@@ -153,7 +153,7 @@ const Beranda = () => {
             initial={{ y: 50, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.4 }}
-            className="text-lg md:text-xl text-white text-opacity-90 max-w-2xl drop-shadow-md leading-relaxed"
+            className="text-lg md:text-xl !text-white/90 max-w-2xl drop-shadow-md leading-relaxed"
           >
             Nikmati pesona alam, semangat gotong royong, dan inovasi menuju masa depan lestari.
           </motion.p>
@@ -248,20 +248,20 @@ const Beranda = () => {
         initial={{ opacity: 0, y: 50 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, delay: 0.4 }}
-        className="max-w-5xl mx-auto px-6 py-20 text-center"
+        className="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-20 text-center bg-teal-900/80 backdrop-blur-md"
       >
-        <h2 className="text-3xl md:text-4xl font-extrabold text-white mb-4 leading-snug">
+        <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold !text-white mb-4 leading-snug">
           Bergabunglah dengan Kami
         </h2>
-        <p className="text-lg text-white/80 mb-6 max-w-2xl mx-auto leading-relaxed">
+        <p className="text-base sm:text-lg !text-white/90 mb-6 max-w-xl sm:max-w-2xl mx-auto leading-relaxed">
           Ikuti acara komunitas, wisata desa, atau berkontribusi untuk masa depan Desa Sungai Belidak!
         </p>
         <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
           <Link
             href="/kontak"
-            className="inline-flex items-center bg-gradient-to-r from-coral-500 to-teal-500 text-white px-8 py-4 rounded-full shadow-2xl transition-all duration-300 hover:shadow-[0_0_20px_rgba(255,127,127,0.5)] text-shadow-sm"
+            className="inline-flex items-center bg-gradient-to-r from-coral-500 to-teal-500 !text-white px-6 sm:px-8 py-3 sm:py-4 rounded-full shadow-2xl transition-all duration-300 hover:shadow-[0_0_20px_rgba(255,127,127,0.5)] text-shadow-sm text-base sm:text-lg"
           >
-            Hubungi Sekarang <ArrowRight className="ml-3 w-6 h-6" />
+            Hubungi Sekarang <ArrowRight className="ml-2 sm:ml-3 w-5 sm:w-6 h-5 sm:h-6" />
           </Link>
         </motion.div>
       </motion.section>
