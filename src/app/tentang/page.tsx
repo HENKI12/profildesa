@@ -45,10 +45,10 @@ const Tentang = () => {
           background-color: #ff7f7f;
         }
       `}</style>
-      {/* Header */}
+    {/* Header */}
       <header className="fixed top-0 z-50 w-full bg-teal-700/90 backdrop-blur-lg shadow-lg">
-        <div className="container mx-auto px-4 sm:px-6 py-4 flex justify-between items-center">
-          <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold !text-coral-300 tracking-wide">
+        <div className="container mx-auto px-6 py-4 flex justify-between items-center">
+          <h1 className="text-3xl md:text-4xl font-extrabold text-coral-300 tracking-wide">
             Desa Sungai Belidak
           </h1>
           <nav className="hidden md:flex space-x-10 text-white font-semibold">
@@ -88,15 +88,15 @@ const Tentang = () => {
               transition={{ type: 'spring', stiffness: 100, damping: 20 }}
               className="md:hidden bg-teal-700/95 backdrop-blur-lg shadow-lg"
             >
-              <div className="container mx-auto px-4 sm:px-6 py-6 flex flex-col space-y-4 text-white font-semibold">
+              <div className="container mx-auto px-6 py-6 flex flex-col space-y-4 text-white font-semibold">
                 {navItems.map((item) => (
                   <Link
                     key={item.label}
                     href={item.href}
+                    onClick={() => setMenuOpen(false)}
                     className={`relative group capitalize transition-colors duration-300 ${
                       pathname === item.href ? 'text-coral-300' : 'hover:text-coral-300'
                     }`}
-                    onClick={() => setMenuOpen(false)}
                   >
                     <span>{item.label}</span>
                     <span
@@ -113,7 +113,6 @@ const Tentang = () => {
           )}
         </AnimatePresence>
       </header>
-
       {/* About Section */}
       <motion.section
         initial={{ opacity: 0, y: 50 }}
