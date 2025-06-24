@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Menu, X, Instagram, MessageCircle } from 'lucide-react';
+import { Menu, X,  Instagram, MessageCircle,  MapPin,  Mail } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { usePathname } from 'next/navigation';
 
@@ -301,6 +301,24 @@ const Tentang = () => {
                 whileTap={{ scale: 0.9 }}
               >
                 <MessageCircle className="w-7 h-7" />
+              </motion.a>
+              <motion.a
+                href="mailto:info@desasungaibelidak.com"
+                className="text-teal-300 hover:text-coral-400 transition-all duration-300"
+                aria-label="Email"
+                whileHover={{ scale: 1.3, rotate: 5 }}
+                whileTap={{ scale: 0.9 }}
+              >
+                <Mail className="w-7 h-7" />
+              </motion.a>
+              <motion.a
+                href="https://maps.google.com/?q=Desa+Sungai+Belidak"
+                className="text-teal-300 hover:text-coral-400 transition-all duration-300"
+                aria-label="Google Maps"
+                whileHover={{ scale: 1.3, rotate: 5 }}
+                whileTap={{ scale: 0.9 }}
+              >
+                <MapPin className="w-7 h-7" />
               </motion.a>
             </div>
             <p className="text-sm text-teal-400/70 text-center max-w-2xl">

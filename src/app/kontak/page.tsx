@@ -269,6 +269,24 @@ const Kontak = () => {
             >
               <MessageCircle className="w-6 h-6" />
             </a>
+            <motion.a
+                            href="mailto:info@desasungaibelidak.com"
+                            className="text-teal-300 hover:text-coral-400 transition-all duration-300"
+                            aria-label="Email"
+                            whileHover={{ scale: 1.3, rotate: 5 }}
+                            whileTap={{ scale: 0.9 }}
+                          >
+                            <Mail className="w-7 h-7" />
+                          </motion.a>
+                          <motion.a
+                            href="https://maps.google.com/?q=Desa+Sungai+Belidak"
+                            className="text-teal-300 hover:text-coral-400 transition-all duration-300"
+                            aria-label="Google Maps"
+                            whileHover={{ scale: 1.3, rotate: 5 }}
+                            whileTap={{ scale: 0.9 }}
+                          >
+                            <MapPin className="w-7 h-7" />
+                          </motion.a>
           </div>
           <p className="text-sm text-teal-400/70">
             © 2025 <strong className="text-white font-semibold">Desa Sungai Belidak</strong>. Dibuat Oleh KKU Kelompok 80 Universitas Muhammadiyah Pontianak.

@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { Menu, X, ArrowRight, Instagram, MessageCircle, Leaf, MapPin, Users } from 'lucide-react';
+import { Menu, X, ArrowRight, Instagram, MessageCircle, Leaf, MapPin, Users, Mail } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -73,13 +73,12 @@ const Beranda = () => {
               >
                 <span>{item.label}</span>
                 <span
-  className={`absolute left-0 -bottom-1.5 h-1 ${
-    pathname === item.href
-      ? 'active-underline w-full'
-      : 'inactive-hover-underline w-0 group-hover:w-full'
-  } transition-all duration-300`}
-></span>
-
+                  className={`absolute left-0 -bottom-1.5 h-1 ${
+                    pathname === item.href
+                      ? 'active-underline w-full'
+                      : 'inactive-hover-underline w-0 group-hover:w-full'
+                  } transition-all duration-300`}
+                ></span>
               </Link>
             ))}
           </nav>
@@ -230,12 +229,6 @@ const Beranda = () => {
                   height={400}
                   className="rounded-lg mb-4 object-cover w-full h-[200px] group-hover:scale-105 transition-transform duration-500"
                 />
-                <Link
-                  href="/potensi"
-                  className="absolute bottom-6 left-4 army-green army-green-hover font-medium bg-black/50 px-3 py-1 rounded-md text-sm transition-colors duration-300"
-                >
-                  Selengkapnya
-                </Link>
               </div>
               <h3 className="text-xl font-semibold text-teal-600 mb-2">{item.title}</h3>
               <p className="text-gray-600 mb-4">{item.desc}</p>
@@ -333,6 +326,24 @@ const Beranda = () => {
                 whileTap={{ scale: 0.9 }}
               >
                 <MessageCircle className="w-7 h-7" />
+              </motion.a>
+              <motion.a
+                href="mailto:info@desasungaibelidak.com"
+                className="text-teal-300 hover:text-coral-400 transition-all duration-300"
+                aria-label="Email"
+                whileHover={{ scale: 1.3, rotate: 5 }}
+                whileTap={{ scale: 0.9 }}
+              >
+                <Mail className="w-7 h-7" />
+              </motion.a>
+              <motion.a
+                href="https://maps.google.com/?q=Desa+Sungai+Belidak"
+                className="text-teal-300 hover:text-coral-400 transition-all duration-300"
+                aria-label="Google Maps"
+                whileHover={{ scale: 1.3, rotate: 5 }}
+                whileTap={{ scale: 0.9 }}
+              >
+                <MapPin className="w-7 h-7" />
               </motion.a>
             </div>
             <p className="text-sm text-teal-400/70 text-center max-w-2xl">
