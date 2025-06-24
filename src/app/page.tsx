@@ -57,9 +57,9 @@ const Beranda = () => {
         }
       `}</style>
       {/* Header */}
-      <header className="fixed top-0 z-50 w-full bg-teal-700/90 backdrop-blur-lg shadow-lg">
+     <header className="fixed top-0 z-50 w-full bg-teal-700/90 backdrop-blur-lg shadow-lg">
         <div className="container mx-auto px-6 py-4 flex justify-between items-center">
-          <h1 className="text-3xl md:text-4xl font-extrabold !text-coral-300 tracking-tight">
+          <h1 className="text-3xl md:text-4xl font-extrabold text-coral-300 tracking-wide">
             Desa Sungai Belidak
           </h1>
           <nav className="hidden md:flex space-x-10 text-white font-semibold">
@@ -243,28 +243,44 @@ const Beranda = () => {
         </div>
       </motion.section>
 
-      {/* CTA Banner */}
-      <motion.section
-        initial={{ opacity: 0, y: 50 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 0.4 }}
-        className="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-20 text-center bg-teal-900/80 backdrop-blur-md"
+{/* CTA Banner */}
+<motion.section
+  initial={{ opacity: 0, y: 50 }}
+  whileInView={{ opacity: 1, y: 0 }}
+  viewport={{ once: true }}
+  transition={{ duration: 0.8, ease: 'easeOut' }}
+  className="relative max-w-5xl mx-auto px-6 sm:px-10 py-16 sm:py-20 mt-16 mb-12 rounded-3xl bg-white shadow-[0_12px_50px_rgba(0,0,0,0.05)] border border-gray-100 text-center overflow-hidden"
+>
+  {/* Dekorasi Gradasi Latar */}
+  <div className="absolute -top-10 -left-10 w-60 h-60 bg-gradient-to-br from-teal-200 via-coral-300 to-transparent rounded-full blur-[100px] opacity-20 pointer-events-none z-0" />
+  <div className="absolute -bottom-12 right-0 w-60 h-60 bg-gradient-to-tl from-orange-200 via-teal-300 to-transparent rounded-full blur-[100px] opacity-20 pointer-events-none z-0" />
+
+  {/* Konten CTA */}
+  <div className="relative z-10">
+    <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-teal-800 mb-4 leading-tight">
+      Jadilah Bagian dari Perubahan 
+    </h2>
+    <p className="text-gray-700 text-base sm:text-lg max-w-2xl mx-auto mb-8 leading-relaxed">
+      Dukung kegiatan komunitas dan pembangunan Desa Sungai Belidak. Mari wujudkan desa digital bersama!
+    </p>
+
+    {/* Tombol Solid dengan Animasi */}
+    <motion.div
+      whileHover={{ scale: 1.08, rotate: 1 }}
+      whileTap={{ scale: 0.95 }}
+      className="inline-block"
+    >
+      <Link
+        href="/kontak"
+        className="inline-flex items-center gap-2 bg-teal-600 hover:bg-teal-700 active:bg-teal-800 text-white text-base sm:text-lg font-semibold px-6 sm:px-8 py-3 sm:py-4 rounded-full shadow-md transition-all duration-300"
       >
-        <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold !text-white mb-4 leading-snug">
-          Bergabunglah dengan Kami
-        </h2>
-        <p className="text-base sm:text-lg !text-white/90 mb-6 max-w-xl sm:max-w-2xl mx-auto leading-relaxed">
-          Ikuti acara komunitas, wisata desa, atau berkontribusi untuk masa depan Desa Sungai Belidak!
-        </p>
-        <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-          <Link
-            href="/kontak"
-            className="inline-flex items-center bg-gradient-to-r from-coral-500 to-teal-500 !text-white px-6 sm:px-8 py-3 sm:py-4 rounded-full shadow-2xl transition-all duration-300 hover:shadow-[0_0_20px_rgba(255,127,127,0.5)] text-shadow-sm text-base sm:text-lg"
-          >
-            Hubungi Sekarang <ArrowRight className="ml-2 sm:ml-3 w-5 sm:w-6 h-5 sm:h-6" />
-          </Link>
-        </motion.div>
-      </motion.section>
+        Hubungi Kami
+        <ArrowRight className="w-5 h-5" />
+      </Link>
+    </motion.div>
+  </div>
+</motion.section>
+
 
       {/* Wave Divider */}
       <div className="w-full h-24 bg-teal-700/5">
