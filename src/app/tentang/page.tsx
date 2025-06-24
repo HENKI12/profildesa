@@ -200,14 +200,15 @@ const Tentang = () => {
         <h3 className="text-3xl md:text-4xl font-bold text-teal-900 text-center mb-6">
           Video Profil Desa
         </h3>
-        <div className="relative w-full pb-[56.25%] rounded-xl overflow-hidden shadow-lg">
-          <iframe
-            src="https://youtu.be/u_N9g1cbyjQ?si=KCgU_zHDQGalv2kr"
-            title="Profil Desa Sungai Belidak"
-            allowFullScreen
-            className="absolute top-0 left-0 w-full h-full"
-          ></iframe>
-        </div>
+       <div className="relative w-full pb-[56.25%] rounded-xl overflow-hidden shadow-lg">
+  <iframe
+    src="https://www.youtube.com/embed/u_N9g1cbyjQ"
+    title="Profil Desa Sungai Belidak"
+    allowFullScreen
+    className="absolute top-0 left-0 w-full h-full"
+  ></iframe>
+</div>
+
       </motion.section>
 
       {/* Testimonial Section */}

@@ -73,12 +73,13 @@ const Beranda = () => {
               >
                 <span>{item.label}</span>
                 <span
-                  className={`absolute left-0 md:text-left-0 h-1 ${
-                    pathname === item.href
-                      ? 'active-underline w-full'
-                      : 'inactive-hover-underline w-0 group-hover:w-full'
-                  } transition-all duration-300`}
-                ></span>
+  className={`absolute left-0 -bottom-1.5 h-1 ${
+    pathname === item.href
+      ? 'active-underline w-full'
+      : 'inactive-hover-underline w-0 group-hover:w-full'
+  } transition-all duration-300`}
+></span>
+
               </Link>
             ))}
           </nav>
