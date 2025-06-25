@@ -3,8 +3,15 @@
 import React, { useState } from 'react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
+import Image from 'next/image'; // Added Image import
 import {
-  Menu, X, Mail, MapPin, Phone, Instagram, MessageCircle,
+  Menu,
+  X,
+  Mail,
+  MapPin,
+  Phone,
+  Instagram,
+  MessageCircle,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -21,7 +28,7 @@ const Kontak = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-teal-100 via-white to-coral-200 font-['Poppins'] overflow-hidden">
-      <style jsx global>{`
+      <style jsx>{`
         @keyframes pulse-slow {
           0%, 100% {
             box-shadow: 0 0 8px rgba(255, 127, 127, 0.3);
@@ -42,11 +49,28 @@ const Kontak = () => {
       `}</style>
 
       {/* Header */}
+      
+      {/* Header */}
       <header className="fixed top-0 z-50 w-full bg-teal-700/90 backdrop-blur-lg shadow-lg">
-        <div className="container mx-auto px-6 py-4 flex justify-between items-center">
-          <h1 className="text-3xl md:text-4xl font-extrabold text-coral-300 tracking-wide">
-            Desa Sungai Belidak
-          </h1>
+        <div className="container mx-auto pl-0 pr-6 py-4 flex justify-between items-center">
+          <div className="flex items-center space-x-2">
+            <Image
+              src="/logoo.png"
+              alt="Logo Desa Sungai Belidak"
+              width={60}
+              height={60}
+              className="object-contain"
+              priority
+            />
+            <div className="flex flex-col">
+              <h1 className="text-2xl md:text-3xl font-extrabold text-coral-300 tracking-wide">
+                Desa Sungai Belidak
+              </h1>
+              <p className="text-sm text-white/80">
+                Kec. Sungai Kakap, Kabupaten Kubu Raya, Kalimantan Barat
+              </p>
+            </div>
+          </div>
           <nav className="hidden md:flex space-x-10 text-white font-semibold">
             {navItems.map((item) => (
               <Link
@@ -84,7 +108,7 @@ const Kontak = () => {
               transition={{ type: 'spring', stiffness: 100, damping: 20 }}
               className="md:hidden bg-teal-700/95 backdrop-blur-lg shadow-lg"
             >
-              <div className="container mx-auto px-6 py-6 flex flex-col space-y-4 text-white font-semibold">
+              <div className="container mx-auto pl-0 pr-6 py-6 flex flex-col space-y-4 text-white font-semibold">
                 {navItems.map((item) => (
                   <Link
                     key={item.label}
@@ -109,7 +133,6 @@ const Kontak = () => {
           )}
         </AnimatePresence>
       </header>
-
       {/* Contact Section */}
       <motion.section
         initial={{ opacity: 0, y: 50 }}
@@ -129,15 +152,21 @@ const Kontak = () => {
         >
           <p className="flex items-center gap-4 text-lg">
             <MapPin className="text-teal-600 w-6 h-6" />
-            <span><strong>Alamat:</strong> Jl. Desa Sungai Belidak No. 1, Kec. Damai, Kab. Makmur</span>
+            <span>
+              <strong>Alamat:</strong> Jl. Desa Sungai Belidak No. 1, Kec. Damai, Kab. Makmur
+            </span>
           </p>
           <p className="flex items-center gap-4 text-lg">
             <Phone className="text-teal-600 w-6 h-6" />
-            <span><strong>Telepon:</strong> 0812-3456-7890</span>
+            <span>
+              <strong>Telepon:</strong> 0812-3456-7890
+            </span>
           </p>
           <p className="flex items-center gap-4 text-lg">
             <Mail className="text-teal-600 w-6 h-6" />
-            <span><strong>Email:</strong> desasungaibelidak@example.com</span>
+            <span>
+              <strong>Email:</strong> desasungaibelidak@example.com
+            </span>
           </p>
         </motion.div>
 
@@ -150,11 +179,10 @@ const Kontak = () => {
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             className="flex items-center gap-2 bg-gradient-to-r from-teal-500 to-coral-500 text-white px-6 py-3 rounded-full shadow-xl transition-all duration-300"
+            aria-label="Chat via WhatsApp"
           >
             <MessageCircle size={22} />
-            <span className="text-lg font-black tracking-wide drop-shadow">
-              WhatsApp
-            </span>
+            <span className="text-lg font-black tracking-wide drop-shadow">WhatsApp</span>
           </motion.a>
 
           <motion.a
@@ -162,11 +190,10 @@ const Kontak = () => {
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             className="flex items-center gap-2 bg-gradient-to-r from-blue-500 to-teal-500 text-white px-6 py-3 rounded-full shadow-xl transition-all duration-300"
+            aria-label="Send Email"
           >
             <Mail size={22} />
-            <span className="text-lg font-black tracking-wide drop-shadow">
-              Email
-            </span>
+            <span className="text-lg font-black tracking-wide drop-shadow">Email</span>
           </motion.a>
 
           <motion.a
@@ -176,11 +203,10 @@ const Kontak = () => {
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             className="flex items-center gap-2 bg-gradient-to-r from-red-500 to-coral-500 text-white px-6 py-3 rounded-full shadow-xl transition-all duration-300"
+            aria-label="View on Google Maps"
           >
             <MapPin size={22} />
-            <span className="text-lg font-black tracking-wide drop-shadow">
-              Google Maps
-            </span>
+            <span className="text-lg font-black tracking-wide drop-shadow">Google Maps</span>
           </motion.a>
 
           <motion.a
@@ -190,38 +216,14 @@ const Kontak = () => {
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             className="flex items-center gap-2 bg-gradient-to-r from-pink-500 to-coral-500 text-white px-6 py-3 rounded-full shadow-xl transition-all duration-300"
+            aria-label="Follow on Instagram"
           >
             <Instagram size={22} />
-            <span className="text-lg font-black tracking-wide drop-shadow">
-              Instagram
-            </span>
+            <span className="text-lg font-black tracking-wide drop-shadow">Instagram</span>
           </motion.a>
         </div>
       </motion.section>
 
-      <motion.div
-  initial={{ opacity: 0, y: 40 }}
-  animate={{ opacity: 1, y: 0 }}
-  transition={{ duration: 0.8, delay: 0.3 }}
-  className="container mx-auto mt-16 max-w-5xl px-6"
->
-  <h3 className="text-2xl md:text-3xl font-extrabold text-teal-900 text-center mb-4">
-    Lokasi Desa Kami
-  </h3>
-  <div className="rounded-2xl overflow-hidden shadow-2xl border-4 border-teal-200">
-  <iframe 
-    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31918.52400488548!2d109.1813903385371!3d-0.06811849559738584!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e1d5e08f7177853%3A0xf3e63de5f41147e!2sSungai%20Belidak%2C%20Kec.%20Sungai%20Kakap%2C%20Kabupaten%20Kubu%20Raya%2C%20Kalimantan%20Barat!5e0!3m2!1sid!2sid!4v1750744063618!5m2!1sid!2sid" 
-    width="100%" 
-    height="450" 
-    style={{ border: 0 }}
-    allowFullScreen
-    loading="lazy"
-    referrerPolicy="no-referrer-when-downgrade"
-    title="Peta Desa Sungai Belidak"
-  ></iframe>
-</div>
-
-</motion.div>
 
       {/* Wave Divider */}
       <div className="w-full h-24 bg-teal-800/10">
@@ -235,62 +237,97 @@ const Kontak = () => {
 
       {/* Footer */}
       <footer className="bg-teal-900 text-white py-12">
-        <div className="container mx-auto px-6 text-center">
-          <h1 className="text-2xl md:text-3xl font-bold text-coral-400 tracking-tight mb-4">
-            Desa Sungai Belidak
-          </h1>
-          <div className="flex flex-wrap justify-center gap-6 text-base font-medium mb-6">
-            {navItems.map((item) => (
-              <Link
-                key={item.label}
-                href={item.href}
-                className={`transition-colors duration-300 ${
-                  pathname === item.href
-                    ? 'text-coral-300 font-bold'
-                    : 'hover:text-coral-300'
-                } capitalize`}
-              >
-                {item.label}
-              </Link>
-            ))}
-          </div>
-          <div className="flex justify-center gap-6 mb-6">
-            <a
-              href="https://instagram.com/desasungaibelidak"
-              className="text-teal-300 hover:text-coral-400 transition-all duration-300"
-              aria-label="Instagram"
-            >
-              <Instagram className="w-6 h-6" />
-            </a>
-            <a
-              href="https://wa.me/6281234567890"
-              className="text-teal-300 hover:text-coral-400 transition-all duration-300"
-              aria-label="WhatsApp"
-            >
-              <MessageCircle className="w-6 h-6" />
-            </a>
-            <motion.a
-                            href="mailto:info@desasungaibelidak.com"
-                            className="text-teal-300 hover:text-coral-400 transition-all duration-300"
-                            aria-label="Email"
-                            whileHover={{ scale: 1.3, rotate: 5 }}
-                            whileTap={{ scale: 0.9 }}
-                          >
-                            <Mail className="w-7 h-7" />
-                          </motion.a>
-                          <motion.a
-                            href="https://maps.google.com/?q=Desa+Sungai+Belidak"
-                            className="text-teal-300 hover:text-coral-400 transition-all duration-300"
-                            aria-label="Google Maps"
-                            whileHover={{ scale: 1.3, rotate: 5 }}
-                            whileTap={{ scale: 0.9 }}
-                          >
-                            <MapPin className="w-7 h-7" />
-                          </motion.a>
-          </div>
-          <p className="text-sm text-teal-400/70">
-            © 2025 <strong className="text-white font-semibold">Desa Sungai Belidak</strong>. Dibuat Oleh KKU Kelompok 80 Universitas Muhammadiyah Pontianak.
-          </p>
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="flex flex-col items-center space-y-8"
+          >
+            <div className="text-center">
+              <h1 className="text-2xl md:text-3xl font-bold text-coral-400 tracking-tight">
+                Desa Sungai Belidak
+              </h1>
+              <p className="text-sm text-teal-400/80 mt-1">
+                Kec. Sungai Kakap, Kabupaten Kubu Raya, Kalimantan Barat
+              </p>
+            </div>
+            <div className="flex flex-wrap justify-center gap-6 md:gap-8 text-base md:text-lg font-medium">
+              {navItems.map((item) => (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  className={`relative capitalize transition-colors duration-300 ${
+                    pathname === item.href
+                      ? 'text-coral-300 font-bold'
+                      : 'text-teal-200 hover:text-coral-300'
+                  }`}
+                  aria-label={`Navigate to ${item.label} page`}
+                >
+                  <span>{item.label}</span>
+                  <span
+                    className={`absolute left-0 -bottom-0.5 h-0.5 ${
+                      pathname === item.href
+                        ? 'bg-coral-300 w-full'
+                        : 'bg-coral-300 w-0 group-hover:w-full'
+                    } transition-all duration-300`}
+                  ></span>
+                </Link>
+              ))}
+            </div>
+            <div className="flex flex-col items-center gap-4">
+              <h3 className="text-lg md:text-xl font-semibold text-coral-300">
+                Hubungi Kami
+              </h3>
+              <div className="flex justify-center gap-6 md:gap-8">
+                <motion.a
+                  href="https://instagram.com/desasungaibelidak"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-teal-300 hover:text-coral-400 transition-all duration-300"
+                  aria-label="Follow Desa Sungai Belidak on Instagram"
+                  whileHover={{ scale: 1.3, rotate: 5 }}
+                  whileTap={{ scale: 0.9 }}
+                >
+                  <Instagram className="w-7 h-7" />
+                </motion.a>
+                <motion.a
+                  href="https://wa.me/6281234567890"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-teal-300 hover:text-coral-400 transition-all duration-300"
+                  aria-label="Contact Desa Sungai Belidak via WhatsApp"
+                  whileHover={{ scale: 1.3, rotate: 5 }}
+                  whileTap={{ scale: 0.9 }}
+                >
+                  <MessageCircle className="w-7 h-7" />
+                </motion.a>
+                <motion.a
+                  href="mailto:desasungaibelidak@example.com"
+                  className="text-teal-300 hover:text-coral-400 transition-all duration-300"
+                  aria-label="Send email to Desa Sungai Belidak"
+                  whileHover={{ scale: 1.3, rotate: 5 }}
+                  whileTap={{ scale: 0.9 }}
+                >
+                  <Mail className="w-7 h-7" />
+                </motion.a>
+                <motion.a
+                  href="https://maps.google.com/?q=Desa+Sungai+Belidak"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-teal-300 hover:text-coral-400 transition-all duration-300"
+                  aria-label="View Desa Sungai Belidak on Google Maps"
+                  whileHover={{ scale: 1.3, rotate: 5 }}
+                  whileTap={{ scale: 0.9 }}
+                >
+                  <MapPin className="w-7 h-7" />
+                </motion.a>
+              </div>
+            </div>
+            <p className="text-sm text-teal-400/80 text-center max-w-2xl">
+              © 2025 <span className="font-semibold text-white">Desa Sungai Belidak</span>. Dibuat oleh KKU Kelompok 80 Universitas Muhammadiyah Pontianak.
+            </p>
+          </motion.div>
         </div>
       </footer>
     </div>
