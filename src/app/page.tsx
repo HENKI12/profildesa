@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { Menu, X, ArrowRight, Instagram, MessageCircle, Leaf, MapPin, Users, Mail } from 'lucide-react';
+import { Menu, X, ArrowRight, Instagram, MessageCircle, Mail, MapPin, Users, Map, Globe, BarChart, Calendar, File } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -13,20 +13,38 @@ const Beranda = () => {
 
   const navItems = [
     { label: 'Beranda', href: '/' },
-    { label: 'Tentang', href: '/tentang' },
+    { label: 'Profil Desa', href: '/tentang' },
     { label: 'Potensi', href: '/potensi' },
+    { label: 'Layanan Publik', href: '/layanan-publik' },
+    { label: 'Berita & Pengumuman', href: '/berita' },
     { label: 'Kontak', href: '/kontak' },
   ];
 
-  const quickFacts = [
-    { icon: Users, label: 'Penduduk', value: '2,500 Jiwa' },
-    { icon: MapPin, label: 'Lokasi', value: 'Kec. Damai' },
-    { icon: Leaf, label: 'Pertanian', value: '80% Lahan' },
+  // Data dummy untuk fitur baru: Statistik Desa
+  const stats = [
+    { icon: Users, label: 'Penduduk', value: '5,000 Jiwa' },
+    { icon: Map, label: 'Luas Wilayah', value: '50 km²' },
+    { icon: Globe, label: 'Lokasi', value: 'Kalimantan Barat' },
+    { icon: BarChart, label: 'Potensi Ekonomi', value: 'Pertanian & Perikanan' },
   ];
 
-  const featuredPotensi = [
-    { title: 'Pertanian', desc: 'Lahan subur untuk padi dan hortikultura.', img: '/farm.jpg' },
-    { title: 'Pariwisata', desc: 'Air terjun dan bukit hijau yang memikat.', img: '/destination.jpg' },
+  // Data dummy untuk Berita Terbaru (bisa diganti dengan fetch API nanti)
+  const latestNews = [
+    { title: 'Pembangunan Jembatan Baru Selesai', date: '15 Agustus 2025', excerpt: 'Jembatan baru menghubungkan dua dusun utama telah selesai dibangun, memudahkan akses warga.', href: '/berita/pembangunan-jembatan' },
+    { title: 'Festival Budaya Desa 2025', date: '10 Agustus 2025', excerpt: 'Persiapan festival budaya tahunan sedang berlangsung. Mari ramaikan acara ini!', href: '/berita/festival-budaya' },
+    { title: 'Program Vaksinasi Massal', date: '5 Agustus 2025', excerpt: 'Program vaksinasi gratis untuk warga desa akan dilaksanakan minggu depan.', href: '/berita/program-vaksinasi' },
+  ];
+
+  // Data dummy untuk Galeri Mini
+  const galleryImages = [
+    '/kantor.jpg',
+    '/pemandangan.jpg',
+    '/craft.jpg',
+    '/desa1.jpg',
+    '/desa2.jpg',
+    '/desa3.jpg',
+    '/farm.jpg',
+    '/peternakan.jpg',
   ];
 
   return (
@@ -56,12 +74,11 @@ const Beranda = () => {
           background-color: #ff7f7f;
         }
       `}</style>
-      {/* Header */}
-    
-      {/* Header */}
+
+      {/* Header with Logo and Village Name */}
       <header className="fixed top-0 z-50 w-full bg-teal-700/90 backdrop-blur-lg shadow-lg">
-        <div className="container mx-auto pl-0 pr-6 py-4 flex justify-between items-center">
-          <div className="flex items-center space-x-2">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+          <div className="flex items-center space-x-4">
             <Image
               src="/logoo.png"
               alt="Logo Desa Sungai Belidak"
@@ -79,12 +96,12 @@ const Beranda = () => {
               </p>
             </div>
           </div>
-          <nav className="hidden md:flex space-x-10 text-white font-semibold">
+          <nav className="hidden md:flex items-center space-x-8 text-white font-semibold">
             {navItems.map((item) => (
               <Link
                 key={item.label}
                 href={item.href}
-                className={`relative group capitalize transition-colors duration-300 ${
+                className={`relative group capitalize transition-colors duration-300 whitespace-nowrap ${
                   pathname === item.href ? 'text-coral-300' : 'hover:text-coral-300'
                 }`}
               >
@@ -116,13 +133,13 @@ const Beranda = () => {
               transition={{ type: 'spring', stiffness: 100, damping: 20 }}
               className="md:hidden bg-teal-700/95 backdrop-blur-lg shadow-lg"
             >
-              <div className="container mx-auto pl-0 pr-6 py-6 flex flex-col space-y-4 text-white font-semibold">
+              <div className="container mx-auto px-4 sm:px-6 py-6 flex flex-col space-y-4 text-white font-semibold">
                 {navItems.map((item) => (
                   <Link
                     key={item.label}
                     href={item.href}
                     onClick={() => setMenuOpen(false)}
-                    className={`relative group capitalize transition-colors duration-300 ${
+                    className={`relative group capitalize transition-colors duration-300 py-2 ${
                       pathname === item.href ? 'text-coral-300' : 'hover:text-coral-300'
                     }`}
                   >
@@ -142,7 +159,7 @@ const Beranda = () => {
         </AnimatePresence>
       </header>
 
-      {/* Hero Section */}
+      {/* Banner Section with Photo */}
       <motion.section
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
@@ -150,7 +167,7 @@ const Beranda = () => {
         className="relative h-[80vh] w-full"
       >
         <Image
-          src="/pemandangan.jpg"
+          src="/kantor.jpg"
           alt="Pemandangan Desa Sungai Belidak"
           layout="fill"
           objectFit="cover"
@@ -192,7 +209,7 @@ const Beranda = () => {
         </div>
       </motion.section>
 
-      {/* Quick Facts Section */}
+      {/* Sambutan Kepala Desa */}
       <motion.section
         initial={{ opacity: 0, y: 50 }}
         animate={{ opacity: 1, y: 0 }}
@@ -200,114 +217,257 @@ const Beranda = () => {
         className="max-w-5xl mx-auto px-6 py-20"
       >
         <h2 className="text-3xl md:text-4xl font-extrabold text-teal-800 text-center mb-8 leading-snug">
-          Sekilas Desa
+          Sambutan Kepala Desa
         </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-          {quickFacts.map((fact, idx) => (
+        <div className="bg-white/70 p-6 rounded-lg shadow-md hover:shadow-xl transition-all duration-300 backdrop-blur-lg border border-teal-100/50 text-center">
+          <Image
+            src="/kades.png"
+            alt="Kepala Desa Sungai Belidak"
+            width={150}
+            height={150}
+            className="rounded-full mx-auto mb-4 object-cover"
+          />
+          <h3 className="text-xl font-semibold text-teal-600">Juliansyah, S.E</h3>
+          <p className="text-gray-600 max-w-2xl mx-auto mt-4">
+            Selamat datang di Desa Sungai Belidak. Kami berkomitmen untuk menjadikan desa ini sebagai tempat yang harmonis, sejahtera, dan berwawasan lingkungan. Mari bersama-sama membangun masa depan yang lebih baik dengan semangat gotong royong.
+          </p>
+        </div>
+      </motion.section>
+
+      {/* Informasi Singkat Desa */}
+      <motion.section
+        initial={{ opacity: 0, y: 50 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8 }}
+        className="max-w-5xl mx-auto px-6 py-20 bg-teal-700/5"
+      >
+        <h2 className="text-3xl md:text-4xl font-extrabold text-teal-800 text-center mb-8 leading-snug">
+          Tentang Desa Sungai Belidak
+        </h2>
+        <div className="bg-white/70 p-6 rounded-lg shadow-md hover:shadow-xl transition-all duration-300 backdrop-blur-lg border border-teal-100/50">
+          <p className="text-gray-600 mb-4">
+            Desa Sungai Belidak terletak di Kecamatan Sungai Kakap, Kabupaten Kubu Raya, Kalimantan Barat. Dikenal dengan keindahan alamnya yang memukau, desa ini memiliki luas wilayah 50 km² dengan mayoritas penduduk bermata pencaharian sebagai petani dan nelayan.
+          </p>
+          <p className="text-gray-600">
+            Desa ini memiliki potensi besar di bidang pertanian, pariwisata, dan budaya lokal yang kaya. Dengan semangat gotong royong, kami terus berinovasi untuk menjadi desa digital yang maju, sembari menjaga kelestarian lingkungan dan budaya lokal.
+          </p>
+        </div>
+      </motion.section>
+
+      {/* Fitur Baru: Statistik Desa */}
+      <motion.section
+        initial={{ opacity: 0, y: 50 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8 }}
+        className="max-w-5xl mx-auto px-6 py-20 bg-white/50"
+      >
+        <h2 className="text-3xl md:text-4xl font-extrabold text-teal-800 text-center mb-12 leading-snug">
+          Statistik Desa Sungai Belidak
+        </h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {stats.map((stat, idx) => (
+            <motion.div
+              key={idx}
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.6, delay: idx * 0.1 }}
+              className="bg-white/80 p-6 rounded-lg shadow-md hover:shadow-xl transition-all duration-300 backdrop-blur-lg border border-teal-100/50 text-center"
+            >
+              <stat.icon className="w-12 h-12 mx-auto text-teal-600 mb-4" />
+              <h3 className="text-xl font-semibold text-teal-700 mb-2">{stat.label}</h3>
+              <p className="text-gray-600 text-lg">{stat.value}</p>
+            </motion.div>
+          ))}
+        </div>
+      </motion.section>
+
+      {/* Fitur Baru: Berita Terbaru */}
+      <motion.section
+        initial={{ opacity: 0, y: 50 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8 }}
+        className="max-w-5xl mx-auto px-6 py-20 bg-teal-700/5"
+      >
+        <h2 className="text-3xl md:text-4xl font-extrabold text-teal-800 text-center mb-12 leading-snug">
+          Berita & Pengumuman Terbaru
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {latestNews.map((news, idx) => (
+            <motion.div
+              key={idx}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: idx * 0.1 }}
+              className="bg-white/80 p-6 rounded-lg shadow-md hover:shadow-xl transition-all duration-300 backdrop-blur-lg border border-teal-100/50"
+            >
+              <h3 className="text-xl font-semibold text-teal-700 mb-2">{news.title}</h3>
+              <p className="text-sm text-gray-500 mb-4">{news.date}</p>
+              <p className="text-gray-600 mb-4">{news.excerpt}</p>
+              <Link
+                href={news.href}
+                className="inline-flex items-center text-teal-600 hover:text-coral-500 font-semibold transition-colors duration-300"
+              >
+                Baca Selengkapnya <ArrowRight className="ml-2 w-4 h-4" />
+              </Link>
+            </motion.div>
+          ))}
+        </div>
+        <div className="text-center mt-8">
+          <Link
+            href="/berita"
+            className="inline-flex items-center bg-teal-600 text-white px-6 py-3 rounded-full shadow-md hover:bg-coral-500 transition-all duration-300"
+          >
+            Lihat Semua Berita <ArrowRight className="ml-2 w-5 h-5" />
+          </Link>
+        </div>
+      </motion.section>
+
+      {/* Fitur Baru: Galeri Mini */}
+      <motion.section
+        initial={{ opacity: 0, y: 50 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8 }}
+        className="max-w-5xl mx-auto px-6 py-20"
+      >
+        <h2 className="text-3xl md:text-4xl font-extrabold text-teal-800 text-center mb-12 leading-snug">
+          Galeri Desa
+        </h2>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          {galleryImages.map((img, idx) => (
+            <motion.div
+              key={idx}
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.6, delay: idx * 0.1 }}
+              className="relative overflow-hidden rounded-lg shadow-md hover:shadow-xl transition-all duration-300"
+            >
+              <Image
+                src={img}
+                alt={`Galeri Desa ${idx + 1}`}
+                width={300}
+                height={200}
+                className="object-cover w-full h-full transition-transform duration-300 hover:scale-110"
+              />
+            </motion.div>
+          ))}
+        </div>
+        <div className="text-center mt-8">
+          <Link
+            href="/galeri"
+            className="inline-flex items-center bg-teal-600 text-white px-6 py-3 rounded-full shadow-md hover:bg-coral-500 transition-all duration-300"
+          >
+            Lihat Galeri Lengkap <ArrowRight className="ml-2 w-5 h-5" />
+          </Link>
+        </div>
+      </motion.section>
+
+      {/* Transparansi Section */}
+      <motion.section
+        initial={{ opacity: 0, y: 50 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8, ease: 'easeOut' }}
+        className="container mx-auto px-6 pt-24 pb-16 md:pt-32 md:pb-24 max-w-5xl text-center"
+      >
+        <h2 className="text-4xl md:text-6xl font-black text-teal-900 mb-6">
+          Transparansi Keuangan Desa
+        </h2>
+        <p className="text-lg md:text-xl text-gray-700 mb-12 max-w-3xl mx-auto">
+          Transparansi adalah komitmen kami untuk membangun kepercayaan warga melalui keterbukaan informasi terkait anggaran dan program desa.
+        </p>
+
+        <div className="grid gap-8 md:grid-cols-3">
+          {/* APBDes */}
+          <motion.div
+            whileHover={{ scale: 1.05 }}
+            className="bg-white/80 p-6 rounded-2xl shadow-2xl border border-teal-200/50 text-left"
+          >
+            <File className="w-12 h-12 text-teal-600 mb-4" />
+            <h3 className="text-2xl font-bold text-teal-900 mb-2">APBDes</h3>
+            <p className="text-gray-700 mb-4">
+             Anggaran Pendapatan dan Belanja Desa sebagai dasar perencanaan pembangunan.
+            </p>
+            <Link
+              href="/apbdes"
+              target="_blank"
+              className="text-coral-500 font-semibold hover:underline"
+            >
+              Lihat Anggaran
+            </Link>
+          </motion.div>
+
+          {/* Laporan Realisasi */}
+          <motion.div
+            whileHover={{ scale: 1.05 }}
+            className="bg-white/80 p-6 rounded-2xl shadow-2xl border border-teal-200/50 text-left"
+          >
+            <BarChart className="w-12 h-12 text-teal-600 mb-4" />
+            <h3 className="text-2xl font-bold text-teal-900 mb-2">Laporan Realisasi</h3>
+            <p className="text-gray-700 mb-4">
+              Informasi realisasi anggaran secara periodik untuk menjamin akuntabilitas penggunaan dana desa.
+            </p>
+            <Link
+              href="/anggaran"
+              target="_blank"
+              className="text-coral-500 font-semibold hover:underline"
+            >
+              Lihat Laporan
+            </Link>
+          </motion.div>
+
+          {/* Program Kerja Tahunan */}
+          <motion.div
+            whileHover={{ scale: 1.05 }}
+            className="bg-white/80 p-6 rounded-2xl shadow-2xl border border-teal-200/50 text-left"
+          >
+            <Calendar className="w-12 h-12 text-teal-600 mb-4" />
+            <h3 className="text-2xl font-bold text-teal-900 mb-2">Program Tahunan</h3>
+            <p className="text-gray-700 mb-4">
+              Rencana kegiatan dan pembangunan yang akan dilaksanakan dalam satu tahun anggaran.
+            </p>
+            <Link
+              href="/dokumen/program.pdf"
+              target="_blank"
+              className="text-coral-500 font-semibold hover:underline"
+            >
+              Lihat Program
+            </Link>
+          </motion.div>
+        </div>
+      </motion.section>
+
+      {/* Navigasi ke Halaman Utama Lainnya */}
+      <motion.section
+        initial={{ opacity: 0, y: 50 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8 }}
+        className="max-w-5xl mx-auto px-6 py-20 text-center"
+      >
+        <h2 className="text-3xl md:text-4xl font-extrabold text-teal-800 mb-8 leading-snug">
+          Jelajahi Lebih Lanjut
+        </h2>
+        <div className="flex flex-wrap justify-center gap-6">
+          {navItems.slice(1).map((item, idx) => (
             <motion.div
               key={idx}
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.6, delay: idx * 0.2 }}
-              className="bg-white/70 p-6 rounded-lg shadow-md hover:shadow-xl transition-all duration-300 backdrop-blur-lg border border-teal-100/50 text-center"
+              className="bg-white/70 p-6 rounded-lg shadow-md hover:shadow-xl transition-all duration-300 backdrop-blur-lg border border-teal-100/50"
             >
-              <fact.icon className="w-12 h-12 text-coral-500 mx-auto mb-4" />
-              <h3 className="text-lg font-semibold text-teal-600">{fact.label}</h3>
-              <p className="text-gray-600">{fact.value}</p>
-            </motion.div>
-          ))}
-        </div>
-      </motion.section>
-
-      {/* Featured Potensi Section */}
-      <motion.section
-        initial={{ opacity: 0, y: 50 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 0.2 }}
-        className="max-w-5xl mx-auto px-6 py-20 bg-teal-700/5"
-      >
-        <h2 className="text-3xl md:text-4xl font-extrabold text-teal-800 text-center mb-8 leading-snug">
-          Potensi Unggulan
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {featuredPotensi.map((item, idx) => (
-            <motion.div
-              key={idx}
-              initial={{ opacity: 0, x: idx % 2 === 0 ? -50 : 50 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6, delay: idx * 0.2 }}
-              className="bg-white/70 rounded-2xl shadow-xl p-6 hover:shadow-2xl transition-all duration-300 backdrop-blur-lg border border-teal-100/50 group"
-            >
-              <div className="relative">
-                <Image
-                  src={item.img}
-                  alt={item.title}
-                  width={600}
-                  height={400}
-                  className="rounded-lg mb-4 object-cover w-full h-[200px] group-hover:scale-105 transition-transform duration-500"
-                />
-              </div>
-              <h3 className="text-xl font-semibold text-teal-600 mb-2">{item.title}</h3>
-              <p className="text-gray-600 mb-4">{item.desc}</p>
               <Link
-                href="/potensi"
-                className="army-green army-green-hover font-medium flex items-center transition-colors duration-300"
+                href={item.href}
+                className="text-teal-600 hover:text-coral-500 font-semibold transition-colors duration-300"
               >
-                Selengkapnya <ArrowRight className="ml-2 w-5 h-5" />
+                {item.label} <ArrowRight className="inline w-5 h-5 ml-2" />
               </Link>
             </motion.div>
           ))}
         </div>
       </motion.section>
-
-{/* CTA Banner */}
-<motion.section
-  initial={{ opacity: 0, y: 50 }}
-  whileInView={{ opacity: 1, y: 0 }}
-  viewport={{ once: true }}
-  transition={{ duration: 0.8, ease: 'easeOut' }}
-  className="relative max-w-5xl mx-auto px-6 sm:px-10 py-16 sm:py-20 mt-16 mb-12 rounded-3xl bg-white shadow-[0_12px_50px_rgba(0,0,0,0.05)] border border-gray-100 text-center overflow-hidden"
->
-  {/* Dekorasi Gradasi Latar */}
-  <div className="absolute -top-10 -left-10 w-60 h-60 bg-gradient-to-br from-teal-200 via-coral-300 to-transparent rounded-full blur-[100px] opacity-20 pointer-events-none z-0" />
-  <div className="absolute -bottom-12 right-0 w-60 h-60 bg-gradient-to-tl from-orange-200 via-teal-300 to-transparent rounded-full blur-[100px] opacity-20 pointer-events-none z-0" />
-
-  {/* Konten CTA */}
-  <div className="relative z-10">
-    <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-teal-800 mb-4 leading-tight">
-      Jadilah Bagian dari Perubahan 
-    </h2>
-    <p className="text-gray-700 text-base sm:text-lg max-w-2xl mx-auto mb-8 leading-relaxed">
-      Dukung kegiatan komunitas dan pembangunan Desa Sungai Belidak. Mari wujudkan desa digital bersama!
-    </p>
-
-    {/* Tombol Solid dengan Animasi */}
-    <motion.div
-      whileHover={{ scale: 1.08, rotate: 1 }}
-      whileTap={{ scale: 0.95 }}
-      className="inline-block"
-    >
-      <Link
-        href="/kontak"
-        className="inline-flex items-center gap-2 bg-teal-600 hover:bg-teal-700 active:bg-teal-800 text-white text-base sm:text-lg font-semibold px-6 sm:px-8 py-3 sm:py-4 rounded-full shadow-md transition-all duration-300"
-      >
-        Hubungi Kami
-        <ArrowRight className="w-5 h-5" />
-      </Link>
-    </motion.div>
-  </div>
-</motion.section>
-
-
-      {/* Wave Divider */}
-      <div className="w-full h-24 bg-teal-700/5">
-        <svg className="w-full h-full" viewBox="0 0 1440 100" preserveAspectRatio="none">
-          <path
-            d="M0,0 C280,80 720,120 1080,80 1440,40 1440,100 1440,100 L0,100 Z"
-            fill="#f5f5f5"
-          ></path>
-        </svg>
-      </div>
 
       {/* Footer */}
       <footer className="bg-teal-900 text-white py-12">
